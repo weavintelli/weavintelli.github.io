@@ -1,0 +1,8 @@
+{
+  "name": "weavintelli.github.io",
+  "private": true,
+  "scripts": {
+    "dev": "bun ./index.html",
+    "build": "rm -rf dist && bun build ./index.html --minify --outdir=dist --asset-naming '[name].[ext]'"
+  }
+}
