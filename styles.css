@@ -5,9 +5,9 @@
   --muted: #5e574e;
   --line: #ddd4c6;
   --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Songti SC",
-    "STSong", "Noto Serif SC", serif;
+    "STSong", "Noto Serif CJK SC", "Noto Serif SC", serif;
   --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
 }
 
 *,
@@ -18,16 +18,20 @@
 
 html {
   background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.7;
+  overflow-wrap: break-word;
 }
 
 main {
@@ -75,6 +79,7 @@ h2 {
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 h2 span {
@@ -85,6 +90,7 @@ h2 span {
 
 p {
   margin: 0 0 0.95rem;
+  text-wrap: pretty;
 }
 
 .email {
@@ -111,17 +117,33 @@ p {
   margin-bottom: 0.25rem;
 }
 
-section p:last-child {
+section > :last-child {
   margin-bottom: 0;
 }
 
 @media (max-width: 40rem) {
   main {
-    padding-top: 2.75rem;
+    padding: 2.75rem 0 3.5rem;
   }
 
   h2 span {
     display: block;
     margin: 0.2rem 0 0;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+
+  main {
+    width: 100%;
+    padding: 0;
+  }
+
+  section {
+    break-inside: avoid;
   }
 }
